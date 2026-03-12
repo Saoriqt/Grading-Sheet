@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grades Sheet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* Body & Font */
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: ghostwhite; /* Light gray background for professionalism */
+            color: #333; /* Dark text for readability */
+            padding: 20px;
+        }
+
+        /* Logos */
+        .logo-left {
+    position: absolute;
+    left: 20px;
+    top: 10px;   /* moved higher */
+    width: 70px;
+}
+
+        .logo-right {
+    position: absolute;
+    right: 20px;
+    top: 10px;   /* moved higher */
+    width: 70px;
+}
+   /* Header */
+.header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 40px 10px;
+    overflow: hidden;
+}
+
+/* Header Titles */
+.header h1 {
+    margin: 0;
+    font-size: 2em;
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+.header h2 {
+    margin: 5px 0 0 0;
+    font-weight: 600;
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+.header h3 {
+    margin: 3px 0 0 0;
+    font-weight: normal;
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+/* Header Background Image */
+.header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmteBmAsoSfvsn3v6OBjFqve4RjxWJ3v-WJedsrntFjv4zbW9zwv_t54Vh&s=10");
+    background-size: cover;
+    background-position: center;
+
+    z-index: -2;
+}
+
+/* Dark overlay for readability */
+.header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.45);
+
+    z-index: -1;
+}
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #ffffff; /* White container for contrast */
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Input Fields */
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 140px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #0a74da;
+            box-shadow: 0 0 5px rgba(10,116,218,0.5);
+        }
+
+        /* Buttons */
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            background: #0a74da;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #074a9f;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            color: #333;
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #d3d3d3;
+            text-align: center;
+        }
+
+        th {
+            background: #1f3c88; /* Dark blue header */
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #e6f0ff; /* Light blue hover for rows */
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: black;
+            font-size: 0.9em;
+        }
+
+        /* Search bar */
+        #searchStudent {
+            padding: 8px;
+            width: 300px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #searchStudent:focus {
+            border-color: #0a74da;
+            box-shadow: 0 0 5px rgba(10,116,218,0.5);
+        }
+        
+
+    </style>
+</head>
+
+<body>
+
+<!-- Left Logo : SOICT -->
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSVtkbce6iwzQHscr2_kF--q7aMqITwEa5PYM9ynyL6nthaalGkea6URM&s=10" class="logo-left">
+
+<!-- Right Logo : Passi City College -->
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9fwDVnKjZ69aPhjKEfnTzaRqIVmV7lKuD-A&s" class="logo-right">
+
+<div class="header">
+
+    <!-- Invisible Header Background Container -->
+    <div class="header-bg"></div>
+    
+    <h1>Student Grading Sheet</h1>
+    <h2>Passi City College</h2>
+    <h3>School of Information and Communication Technology</h3>
+</div>
+
+<div class="container">
+
+    <!-- Search -->
+    <input type="text" id="searchStudent" placeholder="Search Student..." onkeyup="searchStudent()">
+
+    <!-- Hidden field for editing -->
+    <input type="hidden" id="studentId">
+
+    <!-- Input Fields -->
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="number" id="sia301" placeholder="SIA 301">
+    <input type="number" id="ias301" placeholder="IAS 301">
+    <input type="number" id="net302" placeholder="Net 301">
+    <input type="number" id="sp301" placeholder="SP 301">
+    <input type="number" id="itelec1" placeholder="IT Elect 1">
+
+    <button onclick="saveStudent()">Save Student</button>
+    <button onclick="clearAll()">Clear All Students</button>
+
+    <!-- Student Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>SIA 301</th>
+                <th>IAS 301</th>
+                <th>Net 302</th>
+                <th>SP 301</th>
+                <th>IT Elec 1</th>
+                <th>Average</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+</div>
+
+<footer>
+<p>© 2026 Passi City College | School of Information and Communication Technology</p>
+</footer>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function saveToStorage() {
+    localStorage.setItem("students", JSON.stringify(students));
+}
+
+function calculateAverage(s1, s2, s3, s4, s5) {
+    return ((s1 + s2 + s3 + s4 + s5) / 5).toFixed(2);
+}
+
+function saveStudent() {
+    const idField = document.getElementById("studentId").value;
+    const name = document.getElementById("name").value.trim();
+    const s1 = parseFloat(document.getElementById("sia301").value);
+    const s2 = parseFloat(document.getElementById("ias301").value);
+    const s3 = parseFloat(document.getElementById("net302").value);
+    const s4 = parseFloat(document.getElementById("sp301").value);
+    const s5 = parseFloat(document.getElementById("itelec1").value);
+
+    if (!name || isNaN(s1) || isNaN(s2) || isNaN(s3) || isNaN(s4) || isNaN(s5)) {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    const average = calculateAverage(s1, s2, s3, s4, s5);
+
+    if (idField) {
+        const index = students.findIndex(s => s.id == idField);
+        students[index] = { id: idField, name, s1, s2, s3, s4, s5, average };
+    } else {
+        const newStudent = {
+            id: Date.now(),
+            name,
+            s1,
+            s2,
+            s3,
+            s4,
+            s5,
+            average
+        };
+        students.push(newStudent);
+    }
+
+    saveToStorage();
+    renderTable();
+    clearFields();
+}
+
+function renderTable() {
+    const tableBody = document.getElementById("tableBody");
+    tableBody.innerHTML = "";
+
+    students.forEach(student => {
+        tableBody.innerHTML += `
+            <tr>
+                <td>${student.name}</td>
+                <td>${student.s1}</td>
+                <td>${student.s2}</td>
+                <td>${student.s3}</td>
+                <td>${student.s4}</td>
+                <td>${student.s5}</td>
+                <td>${student.average}</td>
+                <td>
+                    <button onclick="editStudent(${student.id})">Edit</button>
+                    <button onclick="deleteStudent(${student.id})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function editStudent(id) {
+    const student = students.find(s => s.id == id);
+    document.getElementById("studentId").value = student.id;
+    document.getElementById("name").value = student.name;
+    document.getElementById("sia301").value = student.s1;
+    document.getElementById("ias301").value = student.s2;
+    document.getElementById("net302").value = student.s3;
+    document.getElementById("sp301").value = student.s4;
+    document.getElementById("itelec1").value = student.s5;
+}
+
+function deleteStudent(id) {
+    if (confirm("Are you sure you want to delete this student?")) {
+        students = students.filter(student => student.id != id);
+        saveToStorage();
+        renderTable();
+    }
+}
+
+function clearFields() {
+    document.getElementById("studentId").value = "";
+    document.getElementById("name").value = "";
+    document.getElementById("sia301").value = "";
+    document.getElementById("ias301").value = "";
+    document.getElementById("net302").value = "";
+    document.getElementById("sp301").value = "";
+    document.getElementById("itelec1").value = "";
+}
+
+function clearAll() {
+    if(confirm("Delete all students?")) {
+        students = [];
+        saveToStorage();
+        renderTable();
+    }
+}
+
+function searchStudent() {
+    const search = document.getElementById("searchStudent").value.toLowerCase();
+    const rows = document.querySelectorAll("#tableBody tr");
+
+    rows.forEach(row => {
+        const name = row.children[0].textContent.toLowerCase();
+        row.style.display = name.includes(search) ? "" : "none";
+    });
+}
+
+renderTable();
+</script>
+
+</body>
+</html>
